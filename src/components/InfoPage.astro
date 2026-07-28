@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pages, pageSlugs, type InfoKey } from '../data/pages';
+import { SITE, type Locale } from '../consts';
+import { localizePath } from '../i18n/utils';
+
+interface Props {
+  page: InfoKey;
+  lang: Locale;
+}
+const { page, lang } = Astro.props;
+const c = pages[page][lang];
+const canonicalPath = localizePath(`/${pageSlugs[page]}`, lang);
+---
+
+<BaseLayout title={`${c.metaTitle} - ${SITE.name}`} description={c.metaDescription} canonicalPath={canonicalPath}>
+  <section class="hero">
+    <div class="container">
+      <h1>{c.h1}</h1>
+      <p class="sub">{c.lead}</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <article class="prose">
+      {c.sections.map((s) => (
+        <>
+          {s.h2 && <h2>{s.h2}</h2>}
+          {s.p.map((p) => <p>{p}</p>)}
+        </>
+      ))}
+      {page === 'contact' && SITE.email && (
+        <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      )}
+    </article>
+  </div>
+</BaseLayout>

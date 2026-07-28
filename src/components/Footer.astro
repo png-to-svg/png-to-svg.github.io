@@ -1,0 +1,43 @@
+---
+import { SITE } from '../consts';
+import { tools } from '../data/tools';
+import { getLangFromUrl, useTranslations, localizePath } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+const rssHref = lang === 'en' ? '/blog/rss.xml' : `/${lang}/blog/rss.xml`;
+---
+
+<footer class="site-footer">
+  <div class="container cols">
+    <div class="col">
+      <a class="brand" href={localizePath('/', lang)} style="margin-bottom:0.6rem;">
+        <img class="brand-logo" src="/logo.png" width="28" height="28" alt={SITE.name} /><span>{SITE.name}</span>
+      </a>
+      <p style="font-size:0.9rem;color:var(--text-mute);max-width:220px;">{t('site.tagline')}</p>
+    </div>
+    <div class="col">
+      <h4>{t('nav.tools')}</h4>
+      {tools.map((tool) => (
+        <a href={localizePath(`/${tool.slug}`, lang)}>{tool.copy[lang].h1}</a>
+      ))}
+    </div>
+    <div class="col">
+      <h4>{t('footer.explore')}</h4>
+      <a href={localizePath('/gallery', lang)}>{t('gallery.title')}</a>
+      <a href={localizePath('/blog', lang)}>{t('blog.title')}</a>
+      <a href={rssHref}>RSS</a>
+    </div>
+    <div class="col">
+      <h4>{t('footer.legal')}</h4>
+      <a href={localizePath('/contact', lang)}>{t('contact.title')}</a>
+      <a href={localizePath('/privacy-policy', lang)}>{t('privacy.title')}</a>
+      <a href={localizePath('/terms-of-use', lang)}>{t('terms.title')}</a>
+    </div>
+  </div>
+  <div class="container foot-note">
+    <span>&copy; {year} {SITE.name}. {t('footer.rights')}</span>
+    <span>{t('footer.privacy')}</span>
+  </div>
+</footer>

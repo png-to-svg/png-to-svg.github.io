@@ -1,0 +1,69 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import { formatDate, gallerySlug, type GalleryItem } from '../lib/blog';
+import { featuredTool } from '../data/tools';
+import { SITE, type Locale } from '../consts';
+import { useTranslations, localizePath } from '../i18n/utils';
+
+interface Props {
+  entry: GalleryItem;
+  lang: Locale;
+}
+const { entry, lang } = Astro.props;
+const t = useTranslations(lang);
+const { Content } = await render(entry);
+
+const canonicalPath = localizePath(`/gallery/${gallerySlug(entry)}`, lang);
+const ogImage = entry.data.image ?? entry.data.png;
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ImageObject',
+  name: entry.data.title,
+  description: entry.data.description,
+  contentUrl: new URL(entry.data.svg, SITE.domain).href,
+  thumbnailUrl: new URL(entry.data.png, SITE.domain).href,
+  datePublished: entry.data.pubDate.toISOString(),
+  inLanguage: lang,
+};
+---
+
+<BaseLayout
+  title={`${entry.data.title} - ${SITE.name}`}
+  description={entry.data.description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  ogImage={ogImage}
+  jsonLd={ld}
+>
+  <div class="container" style="padding-top:2.5rem;">
+    <div class="prose" style="max-width:900px;">
+      <a href={localizePath('/gallery', lang)} style="font-size:0.9rem;">&larr; {t('gallery.back')}</a>
+      <div class="post-meta" style="margin-top:1rem;">
+        {entry.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+        <span>{formatDate(entry.data.pubDate, lang)}</span>
+      </div>
+      <h1 style="margin-top:0.6rem;">{entry.data.title}</h1>
+      <p class="sub" style="color:var(--text-mute);font-size:1.1rem;">{entry.data.description}</p>
+    </div>
+
+    <div class="ba" style="max-width:1000px;margin:1.5rem auto;">
+      <figure>
+        <div class="canvas"><img src={entry.data.png} alt={`${entry.data.title}, PNG`} /></div>
+        <figcaption>{t('gallery.before')}</figcaption>
+      </figure>
+      <figure>
+        <div class="canvas"><img src={entry.data.svg} alt={`${entry.data.title}, SVG`} /></div>
+        <figcaption>{t('gallery.after')}</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose">
+      <Content />
+      <p style="margin-top:1.5rem;">
+        <a class="btn btn-primary" href={localizePath('/png-to-svg', lang)}>{t('gallery.tryIt')}</a>
+      </p>
+    </div>
+  </div>
+</BaseLayout>

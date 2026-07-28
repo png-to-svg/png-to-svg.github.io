@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Converter from './Converter.astro';
+import { tools, type Tool } from '../data/tools';
+import { SITE, type Locale } from '../consts';
+import { useTranslations, localizePath } from '../i18n/utils';
+
+interface Props {
+  tool: Tool;
+  lang: Locale;
+}
+
+const { tool, lang } = Astro.props;
+const t = useTranslations(lang);
+const copy = tool.copy[lang];
+const canonicalPath = localizePath(`/${tool.slug}`, lang);
+
+const related = tools.filter((x) => x.slug !== tool.slug);
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: copy.faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: copy.h1,
+  url: new URL(canonicalPath, SITE.domain).href,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  description: copy.metaDescription,
+};
+---
+
+<BaseLayout
+  title={copy.metaTitle}
+  description={copy.metaDescription}
+  canonicalPath={canonicalPath}
+  jsonLd={[faqLd, appLd]}
+>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">{t('site.tagline')}</span>
+      <h1>{copy.h1}</h1>
+      <p class="sub">{copy.lead[0]}</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="converter-wrap" style="max-width:860px;margin:0 auto;">
+      <Converter
+        engine={tool.engine}
+        accept={tool.accept}
+        acceptLabel={tool.acceptLabel}
+        outExt={tool.outExt}
+        outMime={tool.outMime}
+      />
+    </div>
+
+    <article class="prose">
+      {copy.lead.slice(1).map((p) => <p>{p}</p>)}
+      {copy.sections.map((s) => (
+        <>
+          <h2>{s.h2}</h2>
+          {s.p.map((p) => <p>{p}</p>)}
+        </>
+      ))}
+
+      <section class="faq">
+        <h2>{t('faq.title')}</h2>
+        {copy.faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+    </article>
+
+    <hr class="divider" />
+
+    <h2 class="section-title">{t('related.title')}</h2>
+    <div class="tool-grid">
+      {related.map((r) => (
+        <a class="tool-card" href={localizePath(`/${r.slug}`, lang)}>
+          <span class="ic">{r.acceptLabel.split(',')[0].trim()}</span>
+          <h3>{r.copy[lang].h1}</h3>
+          <p>{r.copy[lang].metaDescription.split('.')[0]}.</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

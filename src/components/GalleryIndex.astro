@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getGallery, gallerySlug, formatDate } from '../lib/blog';
+import { SITE, type Locale } from '../consts';
+import { useTranslations, localizePath } from '../i18n/utils';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const items = await getGallery(lang);
+const title = `${t('gallery.title')} - ${SITE.name}`;
+---
+
+<BaseLayout title={title} description={t('gallery.subtitle')} canonicalPath={localizePath('/gallery', lang)}>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">{SITE.name}</span>
+      <h1>{t('gallery.title')}</h1>
+      <p class="sub">{t('gallery.subtitle')}</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="gallery-grid">
+      {items.map((item) => (
+        <a class="gallery-card" href={localizePath(`/gallery/${gallerySlug(item)}`, lang)}>
+          <div class="thumbs">
+            <div class="cell">
+              <img src={item.data.png} alt={`${item.data.title} PNG`} loading="lazy" />
+              <span class="tag-mini">PNG</span>
+            </div>
+            <div class="cell">
+              <img src={item.data.svg} alt={`${item.data.title} SVG`} loading="lazy" />
+              <span class="tag-mini">SVG</span>
+            </div>
+          </div>
+          <div class="body">
+            <h3>{item.data.title}</h3>
+            <p>{item.data.description}</p>
+            <p class="post-meta" style="margin-top:0.5rem;">{formatDate(item.data.pubDate, lang)}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

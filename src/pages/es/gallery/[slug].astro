@@ -1,0 +1,12 @@
+---
+import GalleryPost from '../../../layouts/GalleryPost.astro';
+import { getGallery, gallerySlug } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const items = await getGallery('es');
+  return items.map((entry) => ({ params: { slug: gallerySlug(entry) }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+<GalleryPost entry={entry} lang="es" />

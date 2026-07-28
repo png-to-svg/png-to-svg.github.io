@@ -1,0 +1,58 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import { formatDate, postSlug, type Post } from '../lib/blog';
+import { SITE, type Locale } from '../consts';
+import { useTranslations, localizePath } from '../i18n/utils';
+
+interface Props {
+  entry: Post;
+  lang: Locale;
+}
+const { entry, lang } = Astro.props;
+const t = useTranslations(lang);
+const { Content } = await render(entry);
+
+const canonicalPath = localizePath(`/blog/${postSlug(entry)}`, lang);
+const image = entry.data.image;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: entry.data.title,
+  description: entry.data.description,
+  ...(image ? { image: new URL(image, SITE.domain).href } : {}),
+  datePublished: entry.data.pubDate.toISOString(),
+  dateModified: (entry.data.updatedDate ?? entry.data.pubDate).toISOString(),
+  inLanguage: lang,
+  author: { '@type': 'Organization', name: SITE.author },
+  publisher: { '@type': 'Organization', name: SITE.name },
+  mainEntityOfPage: new URL(canonicalPath, SITE.domain).href,
+};
+---
+
+<BaseLayout
+  title={`${entry.data.title} - ${SITE.name}`}
+  description={entry.data.description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  ogImage={image}
+  jsonLd={ld}
+>
+  <div class="container" style="padding-top:2.5rem;">
+    <article class="post prose">
+      <header>
+        <a href={localizePath('/blog', lang)} style="font-size:0.9rem;">&larr; {t('blog.backToBlog')}</a>
+        <div class="post-meta" style="margin-top:1rem;">
+          {entry.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+          <span>{t('blog.published')} {formatDate(entry.data.pubDate, lang)}</span>
+        </div>
+        <h1 style="margin-top:0.6rem;">{entry.data.title}</h1>
+        <p class="sub" style="color:var(--text-mute);font-size:1.1rem;">{entry.data.description}</p>
+      </header>
+      {image && (
+        <img src={image} alt={entry.data.title} style="width:100%;border-radius:var(--radius);margin:0 0 1.5rem;" />
+      )}
+      <Content />
+    </article>
+  </div>
+</BaseLayout>

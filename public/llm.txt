@@ -1,0 +1,4 @@
+# PNG to SVG
+
+The canonical AI-readable site description is available at:
+https://png-to-svg.github.io/llms.txt

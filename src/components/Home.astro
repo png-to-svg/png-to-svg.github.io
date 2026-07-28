@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Converter from './Converter.astro';
+import { tools, featuredTool } from '../data/tools';
+import { SITE, type Locale } from '../consts';
+import { useTranslations, localizePath } from '../i18n/utils';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+interface HomeMeta {
+  title: string;
+  description: string;
+  h1: string;
+  sub: string;
+  intro: string[];
+  howTitle: string;
+  steps: { t: string; d: string }[];
+  faqTitle: string;
+  faq: { q: string; a: string }[];
+}
+
+const meta: Record<Locale, HomeMeta> = {
+  en: {
+    title: 'PNG to SVG - Free PNG to SVG Converter and Image Tools',
+    description:
+      'Convert PNG to SVG and more, right in your browser. Free image converters and compressors for PNG, JPG, WebP and SVG. No upload, no limits, no sign up.',
+    h1: 'Convert and compress images in your browser',
+    sub: 'A small suite of fast image tools. Turn PNG into SVG, swap formats, and shrink files without ever uploading them to a server.',
+    intro: [
+      'This site brings together the image jobs people reach for most often. Each tool does one thing well, loads instantly, and runs entirely on your own device.',
+      'Because the work happens in your browser, there is nothing to install and nothing to wait for. Your files stay with you from start to finish, which matters when the artwork is private.',
+      'The main converter turns PNG into SVG, either by tracing shapes into clean vector paths or by embedding the original image without any loss. Around it sit format converters and compressors that cover the everyday needs of anyone working with pictures for the web.',
+    ],
+    howTitle: 'How it works',
+    steps: [
+      { t: 'Drop a file', d: 'Drag an image onto the box or pick one from your device. Nothing is uploaded, so the file opens in an instant.' },
+      { t: 'Choose how', d: 'Pick vector trace or raster embed for SVG, or set a quality level when you are compressing. Change your mind as often as you like.' },
+      { t: 'Download', d: 'Save the result right away, then compress it further with one click if you want an even smaller file.' },
+    ],
+    faqTitle: 'Common questions',
+    faq: [
+      { q: 'Do I need to create an account?', a: 'No. Every tool is free and open to use immediately, with no sign up and no limits on how many files you convert.' },
+      { q: 'Are my images uploaded to a server?', a: 'Never. All conversion and compression happens locally in your browser, so your files stay on your device.' },
+      { q: 'Which browsers are supported?', a: 'Any modern browser on desktop or mobile works, since the tools rely on standard web features rather than an installed app.' },
+    ],
+  },
+  ru: {
+    title: 'PNG to SVG - бесплатный конвертер PNG в SVG и инструменты для изображений',
+    description:
+      'Конвертируйте PNG в SVG и не только, прямо в браузере. Бесплатные конвертеры и компрессоры для PNG, JPG, WebP и SVG. Без загрузки, без лимитов, без регистрации.',
+    h1: 'Конвертируйте и сжимайте изображения в браузере',
+    sub: 'Небольшой набор быстрых инструментов. Превращайте PNG в SVG, меняйте форматы и уменьшайте файлы, не загружая их на сервер.',
+    intro: [
+      'Этот сайт собирает задачи с изображениями, к которым обращаются чаще всего. Каждый инструмент делает своё дело, загружается мгновенно и работает целиком на вашем устройстве.',
+      'Работа идёт в браузере, поэтому ничего не нужно устанавливать и ждать. Ваши файлы остаются с вами от начала до конца, что важно, когда графика приватная.',
+      'Главный конвертер превращает PNG в SVG: либо трассирует формы в чистые векторные контуры, либо встраивает исходное изображение без потерь. Рядом стоят конвертеры форматов и компрессоры, закрывающие повседневные нужды всех, кто готовит картинки для веба.',
+    ],
+    howTitle: 'Как это работает',
+    steps: [
+      { t: 'Загрузите файл', d: 'Перетащите изображение в поле или выберите его на устройстве. Ничего не загружается на сервер, поэтому файл открывается мгновенно.' },
+      { t: 'Выберите способ', d: 'Для SVG выберите трассировку или встраивание, а при сжатии задайте уровень качества. Менять решение можно сколько угодно.' },
+      { t: 'Скачайте', d: 'Сохраните результат сразу, а при желании сожмите его ещё сильнее одним нажатием.' },
+    ],
+    faqTitle: 'Частые вопросы',
+    faq: [
+      { q: 'Нужно ли создавать аккаунт?', a: 'Нет. Все инструменты бесплатны и доступны сразу, без регистрации и без лимитов на число файлов.' },
+      { q: 'Мои изображения загружаются на сервер?', a: 'Никогда. Вся конвертация и сжатие идут локально в браузере, поэтому файлы остаются на вашем устройстве.' },
+      { q: 'Какие браузеры поддерживаются?', a: 'Подойдёт любой современный браузер на компьютере или телефоне, ведь инструменты используют стандартные веб-возможности, а не установленное приложение.' },
+    ],
+  },
+  es: {
+    title: 'PNG to SVG - convertidor gratuito de PNG a SVG y herramientas de imagen',
+    description:
+      'Convierte PNG a SVG y más, directamente en tu navegador. Conversores y compresores gratuitos para PNG, JPG, WebP y SVG. Sin subir nada, sin límites, sin registro.',
+    h1: 'Convierte y comprime imágenes en tu navegador',
+    sub: 'Un pequeño conjunto de herramientas rápidas. Pasa de PNG a SVG, cambia de formato y reduce archivos sin subirlos nunca a un servidor.',
+    intro: [
+      'Este sitio reúne las tareas de imagen más habituales. Cada herramienta hace una cosa bien, se carga al instante y funciona por completo en tu dispositivo.',
+      'Como el trabajo ocurre en tu navegador, no hay nada que instalar ni esperar. Tus archivos permanecen contigo de principio a fin, algo que importa cuando el material es privado.',
+      'El convertidor principal pasa de PNG a SVG, ya sea vectorizando las formas en trazados limpios o incrustando la imagen original sin pérdida. A su alrededor hay conversores de formato y compresores para las necesidades diarias.',
+    ],
+    howTitle: 'Cómo funciona',
+    steps: [
+      { t: 'Suelta un archivo', d: 'Arrastra una imagen al recuadro o elige una de tu dispositivo. No se sube nada, así que el archivo se abre al instante.' },
+      { t: 'Elige el modo', d: 'Selecciona trazado vectorial o incrustación para SVG, o fija un nivel de calidad al comprimir. Cambia de idea cuando quieras.' },
+      { t: 'Descarga', d: 'Guarda el resultado enseguida y comprímelo aún más con un clic si quieres un archivo más pequeño.' },
+    ],
+    faqTitle: 'Preguntas comunes',
+    faq: [
+      { q: '¿Necesito crear una cuenta?', a: 'No. Cada herramienta es gratuita y se usa de inmediato, sin registro y sin límite de archivos.' },
+      { q: '¿Se suben mis imágenes a un servidor?', a: 'Nunca. Toda la conversión y compresión ocurre localmente en tu navegador, así que tus archivos permanecen en tu dispositivo.' },
+      { q: '¿Qué navegadores son compatibles?', a: 'Sirve cualquier navegador moderno de escritorio o móvil, ya que las herramientas usan funciones web estándar y no una app instalada.' },
+    ],
+  },
+  de: {
+    title: 'PNG to SVG - kostenloser PNG-zu-SVG-Konverter und Bildwerkzeuge',
+    description:
+      'Wandle PNG in SVG und mehr, direkt im Browser. Kostenlose Konverter und Kompressoren für PNG, JPG, WebP und SVG. Ohne Upload, ohne Limits, ohne Anmeldung.',
+    h1: 'Bilder im Browser umwandeln und komprimieren',
+    sub: 'Eine kleine Sammlung schneller Bildwerkzeuge. Mach aus PNG ein SVG, wechsle Formate und verkleinere Dateien, ohne sie je auf einen Server zu laden.',
+    intro: [
+      'Diese Seite bündelt die Bildaufgaben, zu denen man am häufigsten greift. Jedes Werkzeug macht eine Sache gut, lädt sofort und läuft vollständig auf deinem Gerät.',
+      'Da die Arbeit im Browser passiert, gibt es nichts zu installieren und nichts abzuwarten. Deine Dateien bleiben von Anfang bis Ende bei dir, was bei privaten Grafiken zählt.',
+      'Der Hauptkonverter macht aus PNG ein SVG, entweder durch Tracen der Formen zu sauberen Pfaden oder durch verlustfreies Einbetten des Originals. Daneben stehen Formatkonverter und Kompressoren für den Alltag.',
+    ],
+    howTitle: 'So funktioniert es',
+    steps: [
+      { t: 'Datei ablegen', d: 'Zieh ein Bild in das Feld oder wähle eines vom Gerät. Es wird nichts hochgeladen, daher öffnet die Datei sofort.' },
+      { t: 'Modus wählen', d: 'Wähle Vektor-Trace oder Einbetten für SVG oder stelle beim Komprimieren die Qualität ein. Du kannst es beliebig oft ändern.' },
+      { t: 'Herunterladen', d: 'Speichere das Ergebnis sofort und komprimiere es mit einem Klick weiter, wenn du eine noch kleinere Datei willst.' },
+    ],
+    faqTitle: 'Häufige Fragen',
+    faq: [
+      { q: 'Muss ich ein Konto anlegen?', a: 'Nein. Jedes Werkzeug ist kostenlos und sofort nutzbar, ohne Anmeldung und ohne Limit an Dateien.' },
+      { q: 'Werden meine Bilder auf einen Server geladen?', a: 'Nie. Umwandlung und Komprimierung laufen lokal im Browser, deine Dateien bleiben also auf deinem Gerät.' },
+      { q: 'Welche Browser werden unterstützt?', a: 'Jeder moderne Browser auf Desktop oder Handy funktioniert, da die Werkzeuge Standard-Webfunktionen statt einer App nutzen.' },
+    ],
+  },
+  fr: {
+    title: 'PNG to SVG - convertisseur PNG en SVG gratuit et outils d image',
+    description:
+      'Convertissez PNG en SVG et plus, directement dans votre navigateur. Convertisseurs et compresseurs gratuits pour PNG, JPG, WebP et SVG. Sans envoi, sans limite, sans inscription.',
+    h1: 'Convertissez et compressez vos images dans le navigateur',
+    sub: 'Une petite suite d outils rapides. Passez du PNG au SVG, changez de format et allégez vos fichiers sans jamais les envoyer à un serveur.',
+    intro: [
+      'Ce site réunit les tâches d image les plus courantes. Chaque outil fait une chose bien, se charge aussitôt et fonctionne entièrement sur votre appareil.',
+      'Comme le travail se fait dans le navigateur, il n y a rien à installer ni à attendre. Vos fichiers restent avec vous du début à la fin, ce qui compte quand le visuel est privé.',
+      'Le convertisseur principal passe du PNG au SVG, soit en vectorisant les formes en tracés nets, soit en intégrant l image d origine sans perte. Autour, des convertisseurs de format et des compresseurs couvrent les besoins quotidiens.',
+    ],
+    howTitle: 'Comment ça marche',
+    steps: [
+      { t: 'Déposez un fichier', d: 'Glissez une image dans le cadre ou choisissez-en une sur votre appareil. Rien n est envoyé, le fichier s ouvre aussitôt.' },
+      { t: 'Choisissez le mode', d: 'Sélectionnez le tracé vectoriel ou l intégration pour le SVG, ou réglez un niveau de qualité à la compression. Changez d avis autant que vous voulez.' },
+      { t: 'Téléchargez', d: 'Enregistrez le résultat aussitôt, puis compressez-le encore d un clic pour un fichier plus léger.' },
+    ],
+    faqTitle: 'Questions courantes',
+    faq: [
+      { q: 'Dois-je créer un compte ?', a: 'Non. Chaque outil est gratuit et utilisable aussitôt, sans inscription et sans limite de fichiers.' },
+      { q: 'Mes images sont-elles envoyées à un serveur ?', a: 'Jamais. Toute la conversion et la compression se font localement dans votre navigateur, vos fichiers restent sur votre appareil.' },
+      { q: 'Quels navigateurs sont pris en charge ?', a: 'Tout navigateur moderne, sur ordinateur ou mobile, convient, car les outils reposent sur des fonctions web standard et non sur une application installée.' },
+    ],
+  },
+};
+
+const m = meta[lang];
+
+const webSiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.domain,
+  inLanguage: lang,
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: m.faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout title={m.title} description={m.description} canonicalPath={localizePath('/', lang)} jsonLd={[webSiteLd, faqLd]}>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">{t('site.tagline')}</span>
+      <h1>{m.h1}</h1>
+      <p class="sub">{m.sub}</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div style="max-width:860px;margin:0 auto;">
+      <h2 style="text-align:center;margin-top:0;">{featuredTool.copy[lang].h1}</h2>
+      <Converter
+        engine={featuredTool.engine}
+        accept={featuredTool.accept}
+        acceptLabel={featuredTool.acceptLabel}
+        outExt={featuredTool.outExt}
+        outMime={featuredTool.outMime}
+      />
+    </div>
+
+    <h2 class="section-title">{t('home.tools.title')}</h2>
+    <div class="tool-grid">
+      {tools.map((r) => (
+        <a class="tool-card" href={localizePath(`/${r.slug}`, lang)}>
+          <span class="ic">{r.acceptLabel.split(',')[0].trim()}</span>
+          <h3>{r.copy[lang].h1}</h3>
+          <p>{r.copy[lang].metaDescription.split('.')[0]}.</p>
+        </a>
+      ))}
+    </div>
+
+    <h2 class="section-title">{m.howTitle}</h2>
+    <div class="steps">
+      {m.steps.map((s, i) => (
+        <div class="step">
+          <span class="step-num">{i + 1}</span>
+          <h3>{s.t}</h3>
+          <p>{s.d}</p>
+        </div>
+      ))}
+    </div>
+
+    <article class="prose" style="margin-top:2.5rem;">
+      <h2>{t('home.why.title')}</h2>
+      {m.intro.map((p) => <p>{p}</p>)}
+
+      <section class="faq" style="margin-top:2rem;">
+        <h2>{m.faqTitle}</h2>
+        {m.faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+    </article>
+  </div>
+</BaseLayout>

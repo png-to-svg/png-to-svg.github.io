@@ -1,0 +1,61 @@
+import type { ToolMeta } from './types';
+
+export const toolMeta: ToolMeta[] = [
+  {
+    slug: 'png-to-svg',
+    engine: 'png2svg',
+    accept: 'image/png',
+    acceptLabel: 'PNG',
+    outExt: 'svg',
+    outMime: 'image/svg+xml',
+    featured: true,
+  },
+  {
+    slug: 'jpg-to-svg',
+    engine: 'png2svg',
+    accept: 'image/jpeg',
+    acceptLabel: 'JPG, JPEG',
+    outExt: 'svg',
+    outMime: 'image/svg+xml',
+  },
+  {
+    slug: 'jpg-to-png',
+    engine: 'raster2png',
+    accept: 'image/jpeg',
+    acceptLabel: 'JPG, JPEG',
+    outExt: 'png',
+    outMime: 'image/png',
+  },
+  {
+    slug: 'webp-to-png',
+    engine: 'raster2png',
+    accept: 'image/webp',
+    acceptLabel: 'WebP',
+    outExt: 'png',
+    outMime: 'image/png',
+  },
+  {
+    slug: 'svg-compressor',
+    engine: 'svgmin',
+    accept: 'image/svg+xml,.svg',
+    acceptLabel: 'SVG',
+    outExt: 'svg',
+    outMime: 'image/svg+xml',
+  },
+  {
+    slug: 'png-compressor',
+    engine: 'compress',
+    accept: 'image/png',
+    acceptLabel: 'PNG',
+    outExt: 'png',
+    outMime: 'image/png',
+  },
+  {
+    slug: 'jpg-compressor',
+    engine: 'compress',
+    accept: 'image/jpeg',
+    acceptLabel: 'JPG, JPEG',
+    outExt: 'jpg',
+    outMime: 'image/jpeg',
+  },
+];

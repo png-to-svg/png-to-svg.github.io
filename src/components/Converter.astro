@@ -1,0 +1,325 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import type { Engine } from '../data/tools';
+
+interface Props {
+  engine: Engine;
+  accept: string;
+  acceptLabel: string;
+  outExt: string;
+  outMime: string;
+}
+
+const { engine, accept, acceptLabel, outExt, outMime } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const showModes = engine === 'png2svg';
+const showQuality = engine === 'compress';
+
+const i18n = {
+  converting: t('converter.converting'),
+  download: t('converter.download'),
+  reset: t('converter.reset'),
+  saved: t('converter.saved'),
+  compressHint: t('converter.compressHint'),
+  compress: t('converter.compress'),
+  compressing: t('converter.compressing'),
+  error: t('converter.error'),
+  traceHelp: t('converter.mode.traceHelp'),
+  embedHelp: t('converter.mode.embedHelp'),
+  quality: t('converter.quality'),
+};
+---
+
+<section
+  class="converter"
+  data-engine={engine}
+  data-out-ext={outExt}
+  data-out-mime={outMime}
+  data-modes={showModes ? '1' : '0'}
+  data-quality={showQuality ? '1' : '0'}
+>
+  <input type="file" class="cv-input" accept={accept} hidden />
+
+  <div class="cv-drop dropzone" role="button" tabindex="0">
+    <div class="dz-icon">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <path d="M17 8l-5-5-5 5"></path>
+        <path d="M12 3v12"></path>
+      </svg>
+    </div>
+    <div class="dz-title">{t('converter.drop')}</div>
+    <div class="dz-sub">{t('converter.or')} <span style="color:var(--accent);font-weight:600">{t('converter.browse')}</span></div>
+    <div class="dz-accepts">{t('converter.accepts')}: {acceptLabel}</div>
+  </div>
+
+  <div class="cv-controls controls hidden">
+    {showModes && (
+      <div class="control-group cv-mode-group">
+        <span class="label">{t('converter.mode')}</span>
+        <div class="seg">
+          <button type="button" data-mode="trace" aria-pressed="true">{t('converter.mode.trace')}</button>
+          <button type="button" data-mode="embed" aria-pressed="false">{t('converter.mode.embed')}</button>
+        </div>
+      </div>
+    )}
+    {showQuality && (
+      <div class="control-group cv-quality-group">
+        <span class="label">{t('converter.quality')}: <span class="cv-qval">75%</span></span>
+        <input type="range" class="cv-quality" min="10" max="100" value="75" />
+      </div>
+    )}
+    <div class="control-help cv-help">{showModes ? t('converter.mode.traceHelp') : ''}</div>
+  </div>
+
+  <div class="cv-status status hidden"></div>
+
+  <div class="cv-result hidden">
+    <div class="result-grid">
+      <div class="preview">
+        <div class="ph"><span>{t('converter.original')}</span><span class="cv-osize"></span></div>
+        <div class="frame cv-oframe"></div>
+      </div>
+      <div class="preview">
+        <div class="ph"><span>{t('converter.result')}</span><span class="cv-rsize"></span></div>
+        <div class="frame cv-rframe"></div>
+      </div>
+    </div>
+    <div class="cv-savings" style="margin-top:0.9rem;"></div>
+    <div class="result-actions">
+      <a class="btn btn-primary cv-download" download>{t('converter.download')}</a>
+      <button class="btn btn-ghost cv-reset" type="button">{t('converter.reset')}</button>
+    </div>
+    <div class="compress-hint cv-hint hidden">
+      <span>{t('converter.compressHint')}</span>
+      <button class="btn btn-ghost cv-compress" type="button">{t('converter.compress')}</button>
+    </div>
+  </div>
+
+  <div class="privacy-note">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+    </svg>
+    {t('converter.privacy')}
+  </div>
+
+  <script type="application/json" class="cv-i18n" set:html={JSON.stringify(i18n)}></script>
+</section>
+
+<script>
+  import { runEngine, compressResult, formatBytes } from '../lib/convert.js';
+
+  function initConverter(root) {
+    const engine = root.dataset.engine;
+    const outExt = root.dataset.outExt;
+    const outMime = root.dataset.outMime;
+    const hasModes = root.dataset.modes === '1';
+    const hasQuality = root.dataset.quality === '1';
+    const i18n = JSON.parse(root.querySelector('.cv-i18n').textContent || '{}');
+
+    const input = root.querySelector('.cv-input');
+    const drop = root.querySelector('.cv-drop');
+    const controls = root.querySelector('.cv-controls');
+    const help = root.querySelector('.cv-help');
+    const statusEl = root.querySelector('.cv-status');
+    const resultEl = root.querySelector('.cv-result');
+    const oframe = root.querySelector('.cv-oframe');
+    const rframe = root.querySelector('.cv-rframe');
+    const osize = root.querySelector('.cv-osize');
+    const rsize = root.querySelector('.cv-rsize');
+    const savings = root.querySelector('.cv-savings');
+    const download = root.querySelector('.cv-download');
+    const resetBtn = root.querySelector('.cv-reset');
+    const hint = root.querySelector('.cv-hint');
+    const compressBtn = root.querySelector('.cv-compress');
+    const qualityInput = root.querySelector('.cv-quality');
+    const qval = root.querySelector('.cv-qval');
+
+    let mode = 'trace';
+    let currentFile = null;
+    let currentResult = null;
+    let originalUrl = null;
+    let busy = false;
+
+    function setStatus(text, isError) {
+      if (!text) {
+        statusEl.classList.add('hidden');
+        statusEl.textContent = '';
+        return;
+      }
+      statusEl.classList.remove('hidden');
+      statusEl.classList.toggle('error', !!isError);
+      if (isError) {
+        statusEl.textContent = text;
+      } else {
+        statusEl.innerHTML = '<span class="spinner" style="border-color:var(--border);border-top-color:var(--accent);"></span> ' + text;
+      }
+    }
+
+    function revoke(url) {
+      if (url) {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      }
+    }
+
+    function renderPreview(frame, url) {
+      frame.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = '';
+      img.loading = 'lazy';
+      frame.appendChild(img);
+    }
+
+    function showResult() {
+      controls.classList.toggle('hidden', !(hasModes || hasQuality));
+      drop.classList.add('hidden');
+      resultEl.classList.remove('hidden');
+    }
+
+    async function convert() {
+      if (!currentFile || busy) return;
+      busy = true;
+      setStatus(i18n.converting, false);
+      resultEl.classList.add('hidden');
+      const quality = hasQuality && qualityInput ? Number(qualityInput.value) / 100 : 0.8;
+      try {
+        const result = await runEngine(engine, currentFile, { mode, quality, outMime });
+        if (currentResult) revoke(currentResult.url);
+        currentResult = result;
+        setStatus('', false);
+        renderPreview(rframe, result.url);
+        rsize.textContent = formatBytes(result.size);
+        osize.textContent = formatBytes(currentFile.size);
+        const base = (currentFile.name || 'image').replace(/\.[^.]+$/, '');
+        download.href = result.url;
+        download.setAttribute('download', base + '.' + result.ext);
+        renderSavings(currentFile.size, result.size);
+        const canHint = engine === 'png2svg' || engine === 'raster2png';
+        hint.classList.toggle('hidden', !canHint);
+        showResult();
+      } catch (err) {
+        setStatus(i18n.error, true);
+      } finally {
+        busy = false;
+      }
+    }
+
+    function renderSavings(before, after) {
+      const diff = before - after;
+      if (diff > 0) {
+        const pct = Math.round((diff / before) * 100);
+        savings.innerHTML = '<span class="savings">' + i18n.saved + ' ' + pct + '%</span>';
+      } else {
+        savings.textContent = '';
+      }
+    }
+
+    function handleFile(file) {
+      if (!file) return;
+      currentFile = file;
+      revoke(originalUrl);
+      originalUrl = URL.createObjectURL(file);
+      renderPreview(oframe, originalUrl);
+      convert();
+    }
+
+    drop.addEventListener('click', () => input.click());
+    drop.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        input.click();
+      }
+    });
+    input.addEventListener('change', () => {
+      if (input.files && input.files[0]) handleFile(input.files[0]);
+    });
+    ['dragenter', 'dragover'].forEach((ev) =>
+      drop.addEventListener(ev, (e) => {
+        e.preventDefault();
+        drop.classList.add('dragover');
+      })
+    );
+    ['dragleave', 'drop'].forEach((ev) =>
+      drop.addEventListener(ev, (e) => {
+        e.preventDefault();
+        drop.classList.remove('dragover');
+      })
+    );
+    drop.addEventListener('drop', (e) => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handleFile(f);
+    });
+
+    if (hasModes) {
+      root.querySelectorAll('.cv-mode-group button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mode = btn.dataset.mode;
+          root.querySelectorAll('.cv-mode-group button').forEach((b) =>
+            b.setAttribute('aria-pressed', String(b === btn))
+          );
+          if (help) help.textContent = mode === 'embed' ? i18n.embedHelp : i18n.traceHelp;
+          if (currentFile) convert();
+        });
+      });
+    }
+
+    if (hasQuality && qualityInput) {
+      let timer = null;
+      qualityInput.addEventListener('input', () => {
+        if (qval) qval.textContent = qualityInput.value + '%';
+        if (!currentFile) return;
+        clearTimeout(timer);
+        timer = setTimeout(convert, 250);
+      });
+    }
+
+    compressBtn.addEventListener('click', async () => {
+      if (!currentResult || busy) return;
+      busy = true;
+      const label = compressBtn.textContent;
+      compressBtn.disabled = true;
+      compressBtn.textContent = i18n.compressing;
+      try {
+        const beforeSize = currentResult.size;
+        const compressed = await compressResult(currentResult, 0.8);
+        if (compressed.size < beforeSize) {
+          revoke(currentResult.url);
+          currentResult = compressed;
+          renderPreview(rframe, compressed.url);
+          rsize.textContent = formatBytes(compressed.size);
+          const base = (currentFile.name || 'image').replace(/\.[^.]+$/, '');
+          download.href = compressed.url;
+          download.setAttribute('download', base + '.' + compressed.ext);
+          renderSavings(currentFile.size, compressed.size);
+        }
+        hint.classList.add('hidden');
+      } catch (e) {
+        /* keep current result */
+      } finally {
+        compressBtn.disabled = false;
+        compressBtn.textContent = label;
+        busy = false;
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      revoke(originalUrl);
+      if (currentResult) revoke(currentResult.url);
+      originalUrl = null;
+      currentResult = null;
+      currentFile = null;
+      input.value = '';
+      resultEl.classList.add('hidden');
+      controls.classList.add('hidden');
+      hint.classList.add('hidden');
+      setStatus('', false);
+      drop.classList.remove('hidden');
+    });
+  }
+
+  document.querySelectorAll('.converter').forEach(initConverter);
+</script>
