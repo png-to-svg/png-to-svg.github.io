@@ -3,6 +3,7 @@ title: 'PNG oder SVG: welches Format waehlen'
 description: 'PNG speichert Pixel, SVG speichert Anweisungen. Erfahre, welches Format zu deinem Bild passt und wann sich Vektorisieren lohnt.'
 pubDate: 2026-02-11
 lang: de
+translationKey: png-vs-svg
 tags: ['formate', 'svg']
 image: /blog/png-vs-svg.png
 ---

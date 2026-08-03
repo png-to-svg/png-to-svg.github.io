@@ -10,6 +10,8 @@ interface Props {
   description: string;
   /** path without locale prefix, e.g. "/png-to-svg" */
   canonicalPath?: string;
+  /** locale-specific paths for translated pages whose slugs differ */
+  alternatePaths?: Partial<Record<(typeof LOCALES)[number], string>>;
   ogType?: string;
   /** absolute or root-relative image path for social cards */
   ogImage?: string;
@@ -17,13 +19,16 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description, canonicalPath, ogType = 'website', ogImage, jsonLd, noindex } = Astro.props;
+const { title, description, canonicalPath, alternatePaths, ogType = 'website', ogImage, jsonLd, noindex } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 
 const path = canonicalPath ?? Astro.url.pathname;
 const canonical = new URL(path, SITE.domain).href;
-const alternates = LOCALES.map((l) => ({ lang: l, href: new URL(alternatePath(path, l), SITE.domain).href }));
-const xDefault = new URL(alternatePath(path, 'en'), SITE.domain).href;
+const alternates = LOCALES.map((l) => ({
+  lang: l,
+  href: new URL(alternatePaths?.[l] ?? alternatePath(path, l), SITE.domain).href,
+}));
+const xDefault = new URL(alternatePaths?.en ?? alternatePath(path, 'en'), SITE.domain).href;
 const ogImageUrl = new URL(ogImage ?? SITE.ogImage, SITE.domain).href;
 const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
@@ -80,7 +85,7 @@ const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     </script>
   </head>
   <body>
-    <Header />
+    <Header alternatePaths={alternatePaths} />
     <main>
       <slot />
     </main>

@@ -3,6 +3,7 @@ title: 'Why WebP breaks in some apps and how to fix it'
 description: 'WebP saves bandwidth on the web but still trips up plenty of tools. Here is why, and the quickest way to get a file that opens everywhere.'
 pubDate: 2026-05-07
 lang: en
+translationKey: webp-compatibility
 tags: ['formats', 'webp']
 image: /blog/webp-compatibility.png
 ---

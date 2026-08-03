@@ -3,6 +3,7 @@ title: 'Warum WebP in manchen Apps scheitert'
 description: 'WebP spart Bandbreite, scheitert aber in vielen Werkzeugen. Warum das passiert und der schnellste Weg zu einer kompatiblen Datei.'
 pubDate: 2026-05-07
 lang: de
+translationKey: webp-compatibility
 tags: ['formate', 'webp']
 image: /blog/webp-compatibility.png
 ---

@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { LOCALES, type Locale } from '../consts';
+import { localizePath } from '../i18n/utils';
 
 export type Post = CollectionEntry<'blog'>;
 export type GalleryItem = CollectionEntry<'gallery'>;
@@ -21,6 +22,19 @@ export function gallerySlug(entry: GalleryItem): string {
 export async function getPosts(lang: Locale): Promise<Post[]> {
   const posts = (await getCollection('blog')).filter((p) => p.data.lang === lang);
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+}
+
+export async function getPostAlternatePaths(entry: Post): Promise<Partial<Record<Locale, string>>> {
+  const translations = (await getCollection('blog')).filter(
+    (post) => post.data.translationKey === entry.data.translationKey
+  );
+
+  return Object.fromEntries(
+    translations.map((post) => [
+      post.data.lang,
+      localizePath(`/blog/${postSlug(post)}`, post.data.lang),
+    ])
+  );
 }
 
 export async function getGallery(lang: Locale): Promise<GalleryItem[]> {

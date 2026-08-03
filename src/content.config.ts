@@ -11,6 +11,7 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     lang: z.enum(LANGS),
+    translationKey: z.string(),
     tags: z.array(z.string()).default([]),
     // Root-relative path used as the hero and og:image.
     image: z.string().optional(),

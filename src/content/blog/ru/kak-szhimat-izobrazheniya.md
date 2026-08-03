@@ -3,6 +3,7 @@ title: 'Как сжимать изображения без потери кач�
 description: 'Практический гайд по уменьшению файлов PNG и JPG для веба: где ползунок качества действительно важен, а где он бесполезен.'
 pubDate: 2026-03-19
 lang: ru
+translationKey: compress-images
 tags: ['сжатие', 'производительность']
 image: /blog/compress-images.png
 ---

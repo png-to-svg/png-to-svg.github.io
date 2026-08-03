@@ -3,6 +3,7 @@ title: 'Bilder komprimieren ohne Qualitaetsverlust'
 description: 'Praktischer Leitfaden zum Verkleinern von PNG und JPG furs Web, inklusive der echten Rolle des Qualitatsreglers.'
 pubDate: 2026-03-19
 lang: de
+translationKey: compress-images
 tags: ['komprimierung', 'tempo']
 image: /blog/compress-images.png
 ---

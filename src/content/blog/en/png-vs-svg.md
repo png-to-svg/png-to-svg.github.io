@@ -3,6 +3,7 @@ title: 'PNG or SVG: which format should you use?'
 description: 'PNG and SVG solve different problems. Here is how to tell which one fits your image and when converting between them pays off.'
 pubDate: 2026-02-11
 lang: en
+translationKey: png-vs-svg
 tags: ['formats', 'svg']
 image: /blog/png-vs-svg.png
 ---

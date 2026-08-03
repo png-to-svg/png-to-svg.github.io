@@ -3,6 +3,7 @@ title: 'Pourquoi WebP echoue dans certaines applis'
 description: 'WebP economise de la bande passante mais echoue dans beaucoup d outils. Pourquoi, et le moyen le plus rapide d obtenir un fichier compatible.'
 pubDate: 2026-05-07
 lang: fr
+translationKey: webp-compatibility
 tags: ['formats', 'webp']
 image: /blog/webp-compatibility.png
 ---

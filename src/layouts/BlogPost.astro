@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
-import { formatDate, postSlug, type Post } from '../lib/blog';
+import { formatDate, getPostAlternatePaths, postSlug, type Post } from '../lib/blog';
 import { SITE, type Locale } from '../consts';
 import { useTranslations, localizePath } from '../i18n/utils';
 
@@ -14,6 +14,7 @@ const t = useTranslations(lang);
 const { Content } = await render(entry);
 
 const canonicalPath = localizePath(`/blog/${postSlug(entry)}`, lang);
+const alternatePaths = await getPostAlternatePaths(entry);
 const image = entry.data.image;
 const ld = {
   '@context': 'https://schema.org',
@@ -34,6 +35,7 @@ const ld = {
   title={`${entry.data.title} - ${SITE.name}`}
   description={entry.data.description}
   canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
   ogType="article"
   ogImage={image}
   jsonLd={ld}

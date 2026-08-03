@@ -3,6 +3,7 @@ title: 'Почему WebP не открывается в некоторых пр
 description: 'WebP экономит трафик в вебе, но всё ещё ставит в тупик многие инструменты. Разбираемся почему и как быстро получить файл, который открывается везде.'
 pubDate: 2026-05-07
 lang: ru
+translationKey: webp-compatibility
 tags: ['форматы', 'webp']
 image: /blog/webp-compatibility.png
 ---

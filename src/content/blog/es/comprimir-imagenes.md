@@ -3,6 +3,7 @@ title: 'Comprimir imagenes sin arruinar la calidad'
 description: 'Guia practica para reducir archivos PNG y JPG para la web, con el papel real del control de calidad en cada formato.'
 pubDate: 2026-03-19
 lang: es
+translationKey: compress-images
 tags: ['compresion', 'rendimiento']
 image: /blog/compress-images.png
 ---

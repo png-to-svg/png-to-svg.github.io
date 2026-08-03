@@ -3,6 +3,7 @@ title: 'Compresser des images sans abimer la qualite'
 description: 'Guide pratique pour alleger les fichiers PNG et JPG pour le web, avec le vrai role du curseur de qualite selon le format.'
 pubDate: 2026-03-19
 lang: fr
+translationKey: compress-images
 tags: ['compression', 'performance']
 image: /blog/compress-images.png
 ---

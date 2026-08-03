@@ -3,6 +3,7 @@ title: 'How to compress images without wrecking quality'
 description: 'A practical guide to shrinking PNG and JPG files for the web, including where the quality slider actually matters and where it does nothing.'
 pubDate: 2026-03-19
 lang: en
+translationKey: compress-images
 tags: ['compression', 'performance']
 image: /blog/compress-images.png
 ---

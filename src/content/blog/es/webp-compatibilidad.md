@@ -3,6 +3,7 @@ title: 'Por que WebP falla en algunas apps'
 description: 'WebP ahorra ancho de banda pero falla en muchas herramientas. Por que ocurre y la forma mas rapida de obtener un archivo compatible.'
 pubDate: 2026-05-07
 lang: es
+translationKey: webp-compatibility
 tags: ['formatos', 'webp']
 image: /blog/webp-compatibility.png
 ---

@@ -2,10 +2,19 @@
 import { SITE, LOCALES, LOCALE_NAMES } from '../consts';
 import { getLangFromUrl, useTranslations, localizePath, alternatePath } from '../i18n/utils';
 
+interface Props {
+  alternatePaths?: Partial<Record<(typeof LOCALES)[number], string>>;
+}
+
+const { alternatePaths } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const path = Astro.url.pathname;
-const langLinks = LOCALES.map((l) => ({ l, href: alternatePath(path, l), name: LOCALE_NAMES[l] }));
+const langLinks = LOCALES.map((l) => ({
+  l,
+  href: alternatePaths?.[l] ?? alternatePath(path, l),
+  name: LOCALE_NAMES[l],
+}));
 ---
 
 <header class="site-header">
