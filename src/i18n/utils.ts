@@ -26,8 +26,9 @@ export function stripLocale(path: string): string {
 // Build a path prefixed with the locale (default locale has no prefix).
 export function localizePath(path: string, lang: Locale): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
-  if (lang === DEFAULT_LOCALE) return clean === '/' ? '/' : clean;
-  return clean === '/' ? `/${lang}/` : `/${lang}${clean}`;
+  const normalized = clean === '/' ? '/' : `${clean.replace(/\/+$/, '')}/`;
+  if (lang === DEFAULT_LOCALE) return normalized;
+  return normalized === '/' ? `/${lang}/` : `/${lang}${normalized}`;
 }
 
 // Given the current path, return the equivalent URL in another locale.
