@@ -1,6 +1,6 @@
 ---
 title: 'Summit badge, PNG to SVG'
-description: 'A flat mountain badge traced from a 512 pixel PNG into a crisp vector that stays sharp at any size.'
+description: 'See how a flat 512-pixel PNG mountain badge was traced into a crisp SVG with clean edges that stay sharp at different sizes.'
 pubDate: 2026-06-02
 lang: en
 tags: ['logo', 'trace']

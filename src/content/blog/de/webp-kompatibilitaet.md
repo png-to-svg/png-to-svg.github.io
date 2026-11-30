@@ -12,4 +12,4 @@ Du speicherst ein Bild aus dem Web, willst es in einem aelteren Werkzeug oeffnen
 
 WebP entstand, um das Web zu beschleunigen, da es besser komprimiert als PNG und JPG. Das Problem ist, dass viel Software ausserhalb des Browsers nie nachzog.
 
-Die einfachste Loesung ist die Umwandlung in PNG, das fast ueberall verstanden wird und Transparenz behaelt. Nutze den [WebP-zu-PNG-Konverter](/de/webp-to-png).
+Die einfachste Loesung ist die Umwandlung in PNG, das fast ueberall verstanden wird und Transparenz behaelt. Nutze den [WebP-zu-PNG-Konverter](/de/webp-to-png/).

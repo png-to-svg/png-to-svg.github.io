@@ -1,6 +1,6 @@
 ---
 title: 'Geometric fox mark, PNG to SVG'
-description: 'A geometric fox icon converted to vector paths that can be recolored in a single line of CSS.'
+description: 'See how a geometric fox icon was traced from PNG into editable SVG paths that you can recolor with a single line of CSS.'
 pubDate: 2026-05-18
 lang: en
 tags: ['icon', 'trace']

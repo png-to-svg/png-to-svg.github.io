@@ -12,4 +12,4 @@ Les images lourdes sont la cause la plus frequente d une page lente. La bonne no
 
 Le JPG est avec perte, et son curseur de qualite decide de l echange. Le PNG est sans perte, donc pour l alleger on reduit le nombre de couleurs, ce qui marche tres bien sur les graphismes plats.
 
-Partez toujours de l original, compressez une seule fois et choisissez le format adapte. Notre [compresseur PNG](/fr/png-compressor) et le [compresseur JPG](/fr/jpg-compressor) fonctionnent dans le navigateur.
+Partez toujours de l original, compressez une seule fois et choisissez le format adapte. Notre [compresseur PNG](/fr/png-compressor/) et le [compresseur JPG](/fr/jpg-compressor/) fonctionnent dans le navigateur.

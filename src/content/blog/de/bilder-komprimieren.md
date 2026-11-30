@@ -12,4 +12,4 @@ Schwere Bilder sind der haeufigste Grund fuer eine langsame Seite. Das meiste Ge
 
 JPG ist verlustbehaftet, und der Qualitaetsregler bestimmt den Tausch. PNG ist verlustfrei, daher senkt man zum Verkleinern die Farbanzahl, was bei flacher Grafik hervorragend wirkt.
 
-Beginne immer beim Original, komprimiere einmal und waehle das passende Format. Unser [PNG-Kompressor](/de/png-compressor) und der [JPG-Kompressor](/de/jpg-compressor) arbeiten komplett im Browser.
+Beginne immer beim Original, komprimiere einmal und waehle das passende Format. Unser [PNG-Kompressor](/de/png-compressor/) und der [JPG-Kompressor](/de/jpg-compressor/) arbeiten komplett im Browser.

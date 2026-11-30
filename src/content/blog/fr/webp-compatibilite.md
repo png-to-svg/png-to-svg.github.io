@@ -12,4 +12,4 @@ Vous enregistrez une image depuis le web, tentez de l ouvrir dans un vieil outil
 
 WebP a ete cree pour accelerer le web, car il compresse mieux que PNG et JPG. Le souci est qu une bonne part des logiciels hors navigateur n a jamais suivi.
 
-La solution la plus simple est de convertir en PNG, compris presque partout et gardant la transparence. Utilisez le [convertisseur WebP en PNG](/fr/webp-to-png).
+La solution la plus simple est de convertir en PNG, compris presque partout et gardant la transparence. Utilisez le [convertisseur WebP en PNG](/fr/webp-to-png/).

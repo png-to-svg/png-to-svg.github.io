@@ -1,6 +1,6 @@
 ---
 title: 'Wave badge, PNG to SVG'
-description: 'A rounded wave badge vectorized into smooth curves that print and scale flawlessly.'
+description: 'See how a round wave badge was traced from PNG into smooth SVG curves that stay crisp when scaled for print or the web.'
 pubDate: 2026-04-27
 lang: en
 tags: ['badge', 'trace']

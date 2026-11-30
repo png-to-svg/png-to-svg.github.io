@@ -20,7 +20,7 @@ The catch is that a lot of software outside the browser never caught up. Some do
 
 Convert it to PNG. PNG is understood almost everywhere, it keeps transparency, and the conversion is lossless, so nothing degrades in the process. Once the file is a PNG you can place it in a slide, an email, or a legacy editor without a fight.
 
-Our [WebP to PNG converter](/webp-to-png) does this locally in your browser. Drop the file in, download the PNG, and you are done. Transparent areas carry over cleanly, which matters for logos and cutouts.
+Our [WebP to PNG converter](/webp-to-png/) does this locally in your browser. Drop the file in, download the PNG, and you are done. Transparent areas carry over cleanly, which matters for logos and cutouts.
 
 ## A note on animated WebP
 

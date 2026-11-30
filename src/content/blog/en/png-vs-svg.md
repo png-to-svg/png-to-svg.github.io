@@ -30,6 +30,6 @@ Because an SVG is just text, it also compresses well, caches cleanly, and can be
 
 ## Converting with intent
 
-If you have a logo trapped in a PNG, tracing it back to vector paths gives you a flexible asset again. Our [PNG to SVG converter](/png-to-svg) offers a trace mode for exactly this, plus an embed mode for cases where you only need an SVG wrapper around the original pixels.
+If you have a logo trapped in a PNG, tracing it back to vector paths gives you a flexible asset again. Our [PNG to SVG converter](/png-to-svg/) offers a trace mode for exactly this, plus an embed mode for cases where you only need an SVG wrapper around the original pixels.
 
 The rule of thumb is simple. Reach for SVG when the artwork is graphic and needs to scale, and stay with PNG when the image is photographic or highly detailed.

@@ -12,4 +12,4 @@ Dos imagenes pueden verse iguales en pantalla y comportarse de forma muy distint
 
 Las fotografias pertenecen a PNG o JPG, porque tienen miles de matices que los trazados vectoriales no describen bien. Los logotipos, iconos y arte plano son candidatos ideales para SVG.
 
-Si tienes un logo atrapado en un PNG, vectorizarlo te devuelve un recurso flexible. Prueba el [convertidor de PNG a SVG](/es/png-to-svg) con el modo de trazado para lograrlo.
+Si tienes un logo atrapado en un PNG, vectorizarlo te devuelve un recurso flexible. Prueba el [convertidor de PNG a SVG](/es/png-to-svg/) con el modo de trazado para lograrlo.

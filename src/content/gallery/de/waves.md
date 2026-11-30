@@ -1,6 +1,6 @@
 ---
 title: 'Wellen-Emblem, PNG zu SVG'
-description: 'Ein rundes Wellen-Emblem, in weiche Kurven vektorisiert, die einwandfrei drucken und skalieren.'
+description: 'Ein rundes Wellen-Emblem, das aus einem PNG in glatte SVG-Pfade umgewandelt wurde und beim Vergrößern scharf bleibt.'
 pubDate: 2026-04-27
 lang: de
 tags: ['badge', 'trace']

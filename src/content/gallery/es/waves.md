@@ -1,6 +1,6 @@
 ---
 title: 'Insignia de olas, PNG a SVG'
-description: 'Una insignia redonda de olas vectorizada en curvas suaves que imprimen y escalan sin fallos.'
+description: 'Descubre cómo una insignia redonda de olas se convierte de PNG a SVG, con curvas suaves que se mantienen nítidas al escalar.'
 pubDate: 2026-04-27
 lang: es
 tags: ['badge', 'trace']

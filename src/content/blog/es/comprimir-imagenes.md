@@ -12,4 +12,4 @@ Las imagenes pesadas son la causa mas comun de una pagina lenta. La buena notici
 
 El JPG es con perdida y su control de calidad decide cuanto detalle cede. El PNG es sin perdida, asi que para reducirlo se baja el numero de colores, algo que funciona muy bien en graficos planos.
 
-Parte siempre del original, comprime una sola vez y elige el formato que encaje con el contenido. Nuestro [compresor de PNG](/es/png-compressor) y el [compresor de JPG](/es/jpg-compressor) hacen todo en tu navegador.
+Parte siempre del original, comprime una sola vez y elige el formato que encaje con el contenido. Nuestro [compresor de PNG](/es/png-compressor/) y el [compresor de JPG](/es/jpg-compressor/) hacen todo en tu navegador.

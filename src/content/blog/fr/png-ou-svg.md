@@ -12,4 +12,4 @@ Deux images peuvent sembler identiques a l ecran et se comporter tres differemme
 
 Les photographies vont en PNG ou JPG, car leurs milliers de nuances se decrivent mal en trace vectoriel. Les logos, icones et images plates sont des candidats ideaux au SVG.
 
-Si votre logo est coince dans un PNG, le vectoriser vous rend un fichier souple. Essayez le [convertisseur PNG en SVG](/fr/png-to-svg) avec le mode trace.
+Si votre logo est coince dans un PNG, le vectoriser vous rend un fichier souple. Essayez le [convertisseur PNG en SVG](/fr/png-to-svg/) avec le mode trace.

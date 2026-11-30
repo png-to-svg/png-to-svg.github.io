@@ -1,6 +1,6 @@
 ---
 title: 'Badge de vagues, PNG en SVG'
-description: 'Un badge rond de vagues vectorisé en courbes douces qui s impriment et s agrandissent sans défaut.'
+description: 'Découvrez comment un badge rond à motif de vagues a été vectorisé en courbes douces qui restent nettes à différentes tailles.'
 pubDate: 2026-04-27
 lang: fr
 tags: ['badge', 'trace']

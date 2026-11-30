@@ -24,7 +24,7 @@ export const pages: Record<InfoKey, Record<Locale, InfoContent>> = {
   contact: {
     en: {
       metaTitle: 'Contact us',
-      metaDescription: 'Get in touch with the team behind the PNG to SVG converter.',
+      metaDescription: 'Contact the PNG to SVG team with questions, bug reports or suggestions about the free image conversion and compression tools.',
       h1: 'Contact us',
       lead: 'We are glad you are here. If you have a question, a bug report or an idea for a new tool, we would like to hear it.',
       sections: [
@@ -45,7 +45,7 @@ export const pages: Record<InfoKey, Record<Locale, InfoContent>> = {
     },
     ru: {
       metaTitle: 'Свяжитесь с нами',
-      metaDescription: 'Свяжитесь с командой конвертера PNG в SVG.',
+      metaDescription: 'Свяжитесь с командой PNG to SVG, чтобы задать вопрос, сообщить об ошибке или предложить улучшение конвертера и других инструментов.',
       h1: 'Свяжитесь с нами',
       lead: 'Мы рады, что вы здесь. Если у вас есть вопрос, сообщение об ошибке или идея нового инструмента, мы хотим об этом услышать.',
       sections: [
@@ -66,7 +66,7 @@ export const pages: Record<InfoKey, Record<Locale, InfoContent>> = {
     },
     es: {
       metaTitle: 'Contáctanos',
-      metaDescription: 'Ponte en contacto con el equipo detrás del convertidor de PNG a SVG.',
+      metaDescription: 'Contacta con el equipo de PNG to SVG para hacer preguntas, informar de errores o sugerir mejoras para las herramientas de imagen.',
       h1: 'Contáctanos',
       lead: 'Nos alegra que estés aquí. Si tienes una pregunta, un informe de error o una idea para una herramienta nueva, queremos escucharla.',
       sections: [
@@ -87,7 +87,7 @@ export const pages: Record<InfoKey, Record<Locale, InfoContent>> = {
     },
     de: {
       metaTitle: 'Kontakt',
-      metaDescription: 'Nimm Kontakt mit dem Team hinter dem PNG-zu-SVG-Konverter auf.',
+      metaDescription: 'Kontaktiere das Team von PNG to SVG bei Fragen, Fehlermeldungen oder Vorschlägen zu den kostenlosen Konvertern und Bildkompressoren.',
       h1: 'Kontakt',
       lead: 'Schön, dass du hier bist. Wenn du eine Frage, einen Fehlerbericht oder eine Idee für ein neues Werkzeug hast, möchten wir davon hören.',
       sections: [
@@ -108,7 +108,7 @@ export const pages: Record<InfoKey, Record<Locale, InfoContent>> = {
     },
     fr: {
       metaTitle: 'Contactez-nous',
-      metaDescription: 'Entrez en contact avec l équipe derrière le convertisseur PNG en SVG.',
+      metaDescription: 'Contactez l’équipe de PNG to SVG pour poser une question, signaler un problème ou proposer une amélioration des outils de conversion.',
       h1: 'Contactez-nous',
       lead: 'Nous sommes ravis de votre visite. Si vous avez une question, un rapport de bug ou une idée de nouvel outil, nous aimerions l entendre.',
       sections: [
@@ -131,7 +131,7 @@ export const pages: Record<InfoKey, Record<Locale, InfoContent>> = {
   privacy: {
     en: {
       metaTitle: 'Privacy Policy',
-      metaDescription: 'How the PNG to SVG converter handles your data. In short, your files never leave your device.',
+      metaDescription: 'Learn how PNG to SVG handles your data and why images stay on your device when you convert or compress them in your browser.',
       h1: 'Privacy Policy',
       lead: 'This site is built around a simple principle. Your images are yours, and they stay on your device.',
       sections: [
@@ -165,7 +165,7 @@ export const pages: Record<InfoKey, Record<Locale, InfoContent>> = {
     },
     ru: {
       metaTitle: 'Политика конфиденциальности',
-      metaDescription: 'Как конвертер PNG в SVG обращается с вашими данными. Коротко: ваши файлы не покидают устройство.',
+      metaDescription: 'Узнайте, как PNG to SVG обращается с вашими данными и почему при конвертации и сжатии файлы остаются на вашем устройстве.',
       h1: 'Политика конфиденциальности',
       lead: 'Этот сайт построен на простом принципе. Ваши изображения принадлежат вам и остаются на вашем устройстве.',
       sections: [
@@ -199,7 +199,7 @@ export const pages: Record<InfoKey, Record<Locale, InfoContent>> = {
     },
     es: {
       metaTitle: 'Política de privacidad',
-      metaDescription: 'Cómo trata tus datos el convertidor de PNG a SVG. En resumen, tus archivos nunca salen de tu dispositivo.',
+      metaDescription: 'Descubre cómo PNG to SVG trata tus datos y por qué las imágenes permanecen en tu dispositivo al convertirlas o comprimirlas.',
       h1: 'Política de privacidad',
       lead: 'Este sitio se basa en un principio simple. Tus imágenes son tuyas y permanecen en tu dispositivo.',
       sections: [
@@ -233,7 +233,7 @@ export const pages: Record<InfoKey, Record<Locale, InfoContent>> = {
     },
     de: {
       metaTitle: 'Datenschutzerklärung',
-      metaDescription: 'Wie der PNG-zu-SVG-Konverter mit deinen Daten umgeht. Kurz gesagt, deine Dateien verlassen nie dein Gerät.',
+      metaDescription: 'Erfahre, wie PNG to SVG mit deinen Daten umgeht und warum deine Bilder beim Konvertieren und Komprimieren auf deinem Gerät bleiben.',
       h1: 'Datenschutzerklärung',
       lead: 'Diese Seite folgt einem einfachen Grundsatz. Deine Bilder gehören dir und bleiben auf deinem Gerät.',
       sections: [
@@ -267,7 +267,7 @@ export const pages: Record<InfoKey, Record<Locale, InfoContent>> = {
     },
     fr: {
       metaTitle: 'Politique de confidentialité',
-      metaDescription: 'Comment le convertisseur PNG en SVG traite vos données. En bref, vos fichiers ne quittent jamais votre appareil.',
+      metaDescription: 'Découvrez comment PNG to SVG traite vos données et pourquoi vos images restent sur votre appareil lors de la conversion ou de la compression.',
       h1: 'Politique de confidentialité',
       lead: 'Ce site repose sur un principe simple. Vos images vous appartiennent et restent sur votre appareil.',
       sections: [
@@ -303,7 +303,7 @@ export const pages: Record<InfoKey, Record<Locale, InfoContent>> = {
   terms: {
     en: {
       metaTitle: 'Terms of Use',
-      metaDescription: 'The terms for using the PNG to SVG converter and related tools.',
+      metaDescription: 'Read the terms for using PNG to SVG, including the conditions that apply to its free browser-based image converters and compressors.',
       h1: 'Terms of Use',
       lead: 'By using this site you agree to the terms below. They are meant to be fair and easy to follow.',
       sections: [
@@ -337,7 +337,7 @@ export const pages: Record<InfoKey, Record<Locale, InfoContent>> = {
     },
     ru: {
       metaTitle: 'Условия использования',
-      metaDescription: 'Условия использования конвертера PNG в SVG и связанных инструментов.',
+      metaDescription: 'Прочитайте условия использования PNG to SVG и бесплатных инструментов для конвертации, векторизации и сжатия изображений в браузере.',
       h1: 'Условия использования',
       lead: 'Используя этот сайт, вы соглашаетесь с приведёнными ниже условиями. Они задуманы честными и понятными.',
       sections: [
@@ -371,7 +371,7 @@ export const pages: Record<InfoKey, Record<Locale, InfoContent>> = {
     },
     es: {
       metaTitle: 'Términos de uso',
-      metaDescription: 'Los términos para usar el convertidor de PNG a SVG y las herramientas relacionadas.',
+      metaDescription: 'Consulta las condiciones de uso de PNG to SVG y de sus herramientas gratuitas de conversión y compresión de imágenes en el navegador.',
       h1: 'Términos de uso',
       lead: 'Al usar este sitio aceptas los términos siguientes. Buscan ser justos y fáciles de seguir.',
       sections: [
@@ -405,7 +405,7 @@ export const pages: Record<InfoKey, Record<Locale, InfoContent>> = {
     },
     de: {
       metaTitle: 'Nutzungsbedingungen',
-      metaDescription: 'Die Bedingungen für die Nutzung des PNG-zu-SVG-Konverters und der zugehörigen Werkzeuge.',
+      metaDescription: 'Lies die Nutzungsbedingungen für PNG to SVG und die kostenlosen Werkzeuge zum Konvertieren und Komprimieren von Bildern im Browser.',
       h1: 'Nutzungsbedingungen',
       lead: 'Mit der Nutzung dieser Seite stimmst du den folgenden Bedingungen zu. Sie sollen fair und leicht verständlich sein.',
       sections: [
@@ -439,7 +439,7 @@ export const pages: Record<InfoKey, Record<Locale, InfoContent>> = {
     },
     fr: {
       metaTitle: 'Conditions d utilisation',
-      metaDescription: 'Les conditions d utilisation du convertisseur PNG en SVG et des outils associés.',
+      metaDescription: 'Consultez les conditions d’utilisation de PNG to SVG et de ses outils gratuits de conversion et de compression d’images dans le navigateur.',
       h1: 'Conditions d utilisation',
       lead: 'En utilisant ce site, vous acceptez les conditions ci-dessous. Elles se veulent justes et faciles à suivre.',
       sections: [

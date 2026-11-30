@@ -4,7 +4,7 @@ export const copy: Record<string, ToolCopy> = {
   'png-to-svg': {
     metaTitle: 'PNG to SVG Converter - Free, Private, In-Browser',
     metaDescription:
-      'Convert PNG to SVG online for free. Trace flat art into clean vector paths or embed the original image losslessly. Runs entirely in your browser, no upload needed.',
+      'Convert PNG to SVG for free. Trace artwork into vector paths or embed the original image losslessly. Everything runs locally in your browser.',
     h1: 'PNG to SVG converter',
     lead: [
       'Turn a PNG into a scalable SVG without installing anything. Drop a file, pick how you want it converted, and download the result in a couple of seconds.',
@@ -219,7 +219,7 @@ export const copy: Record<string, ToolCopy> = {
   'svg-compressor': {
     metaTitle: 'SVG Compressor - Optimize and Minify SVG Free',
     metaDescription:
-      'Compress SVG files online for free. Strip editor metadata, comments and whitespace, and round bulky coordinates to shrink your vector files. Runs in the browser.',
+      'Compress SVG files for free in your browser. Remove editor metadata, comments and extra spaces, and round coordinates to reduce file size.',
     h1: 'SVG compressor',
     lead: [
       'Vector files exported from design tools carry a lot of hidden weight. This compressor cleans that out and hands back a lighter SVG that renders exactly the same.',

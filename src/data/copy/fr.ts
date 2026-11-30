@@ -4,7 +4,7 @@ export const copy: Record<string, ToolCopy> = {
   'png-to-svg': {
     metaTitle: 'Convertisseur PNG en SVG - gratuit et dans le navigateur',
     metaDescription:
-      'Convertissez PNG en SVG en ligne gratuitement. Vectorisez les images plates en tracés nets ou intégrez l image sans perte. Tout se passe dans le navigateur, sans envoi.',
+      'Convertissez vos PNG en SVG gratuitement. Tracez des formes vectorielles ou intégrez le fichier original sans perte, directement dans le navigateur.',
     h1: 'Convertisseur PNG en SVG',
     lead: [
       'Transformez un PNG en SVG évolutif sans rien installer. Déposez un fichier, choisissez le mode et téléchargez le résultat en quelques secondes.',
@@ -84,7 +84,7 @@ export const copy: Record<string, ToolCopy> = {
   'jpg-to-png': {
     metaTitle: 'Convertisseur JPG en PNG - gratuit, sans envoi',
     metaDescription:
-      'Convertissez les images JPG et JPEG en PNG gratuitement. Obtenez un PNG sans perte prêt pour la transparence et l édition. Fonctionne hors ligne dans le navigateur.',
+      'Convertissez vos JPG et JPEG en PNG gratuitement. Le résultat est encodé sans perte supplémentaire et la conversion se fait dans le navigateur.',
     h1: 'Convertisseur JPG en PNG',
     lead: [
       'Changez un JPG ou JPEG en PNG en une étape. Déposez la photo, patientez un instant et enregistrez un PNG neuf à éditer ou à poser sur n importe quel fond.',
@@ -124,7 +124,7 @@ export const copy: Record<string, ToolCopy> = {
   'webp-to-png': {
     metaTitle: 'Convertisseur WebP en PNG - gratuit, garde la transparence',
     metaDescription:
-      'Convertissez les images WebP en PNG en ligne gratuitement. La transparence est conservée et le fichier est décodé localement, donc rien n est envoyé à un serveur.',
+      'Convertissez vos WebP en PNG gratuitement tout en préservant la transparence. Les fichiers sont traités dans votre navigateur, sans envoi.',
     h1: 'Convertisseur WebP en PNG',
     lead: [
       'Certaines applis et anciens outils refusent encore les fichiers WebP. Ce convertisseur transforme un WebP en PNG largement compatible tout en gardant la transparence.',
@@ -164,7 +164,7 @@ export const copy: Record<string, ToolCopy> = {
   'svg-compressor': {
     metaTitle: 'Compresseur SVG - optimisez et minifiez le SVG gratuitement',
     metaDescription:
-      'Compressez les fichiers SVG en ligne gratuitement. Retirez les métadonnées d éditeur, les commentaires et les espaces, et arrondissez les coordonnées. Fonctionne dans le navigateur.',
+      'Réduisez la taille de vos SVG gratuitement. Supprimez les commentaires, les espaces et les métadonnées dans votre navigateur.',
     h1: 'Compresseur SVG',
     lead: [
       'Les fichiers vectoriels exportés depuis les outils de design portent beaucoup de poids caché. Ce compresseur le nettoie et rend un SVG plus léger au rendu identique.',
@@ -204,7 +204,7 @@ export const copy: Record<string, ToolCopy> = {
   'png-compressor': {
     metaTitle: 'Compresseur PNG - réduisez la taille des PNG gratuitement',
     metaDescription:
-      'Compressez les images PNG en ligne gratuitement. Réduisez la taille avec un curseur de qualité tout en gardant la transparence. Tout fonctionne dans le navigateur.',
+      'Compressez vos PNG gratuitement sans perdre la transparence. Ajustez la qualité et téléchargez le résultat directement depuis votre navigateur.',
     h1: 'Compresseur PNG',
     lead: [
       'Les gros PNG ralentissent les pages et remplissent le stockage. Ce compresseur réduit la taille et vous laisse décider combien de qualité échanger contre du poids.',
@@ -244,7 +244,7 @@ export const copy: Record<string, ToolCopy> = {
   'jpg-compressor': {
     metaTitle: 'Compresseur JPG - réduisez la taille des JPEG gratuitement',
     metaDescription:
-      'Compressez les photos JPG et JPEG en ligne gratuitement. Un curseur de qualité équilibre taille et netteté. Fonctionne dans le navigateur, sans envoi et sans limite.',
+      'Compressez vos photos JPG et JPEG gratuitement. Ajustez la qualité pour équilibrer netteté et taille, directement dans votre navigateur.',
     h1: 'Compresseur JPG',
     lead: [
       'Les photos sorties d un appareil ou d un téléphone sont plus lourdes que ce dont le web a besoin. Ce compresseur ramène un JPG à une taille qui charge vite tout en restant belle.',

@@ -26,7 +26,7 @@ Pick the format that matches the content. Photographs go to JPG or WebP, while f
 
 For most web images, aim to keep each one under two hundred kilobytes. Hero images can run larger, but anything in a list or grid should be lean because those add up fast.
 
-Our [PNG compressor](/png-compressor) reduces colors with a quality control, and the [JPG compressor](/jpg-compressor) exposes the lossy slider directly. Both run in your browser, so you can experiment freely without uploading a thing.
+Our [PNG compressor](/png-compressor/) reduces colors with a quality control, and the [JPG compressor](/jpg-compressor/) exposes the lossy slider directly. Both run in your browser, so you can experiment freely without uploading a thing.
 
 ## The part people forget
 

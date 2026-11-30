@@ -12,4 +12,4 @@ Zwei Bilder koennen am Bildschirm gleich aussehen und sich beim Skalieren oder B
 
 Fotos gehoeren zu PNG oder JPG, denn ihre tausenden Farbabstufungen lassen sich mit Vektorpfaden schlecht beschreiben. Logos, Icons und flache Grafik sind ideale SVG-Kandidaten.
 
-Steckt dein Logo in einem PNG fest, gibt dir das Vektorisieren wieder ein flexibles Asset. Probiere den [PNG-zu-SVG-Konverter](/de/png-to-svg) mit dem Trace-Modus.
+Steckt dein Logo in einem PNG fest, gibt dir das Vektorisieren wieder ein flexibles Asset. Probiere den [PNG-zu-SVG-Konverter](/de/png-to-svg/) mit dem Trace-Modus.

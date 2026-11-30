@@ -4,21 +4,21 @@
 
 ## Main tools
 
-- [PNG to SVG converter](https://png-to-svg.github.io/png-to-svg): Trace PNG images into vector paths or embed the original pixels in an SVG wrapper.
-- [JPG to SVG converter](https://png-to-svg.github.io/jpg-to-svg): Trace JPG images into vector paths or embed the original pixels in an SVG wrapper.
-- [JPG to PNG converter](https://png-to-svg.github.io/jpg-to-png): Convert JPG images to PNG.
-- [WebP to PNG converter](https://png-to-svg.github.io/webp-to-png): Convert WebP images to PNG.
-- [SVG compressor](https://png-to-svg.github.io/svg-compressor): Optimize SVG files.
-- [PNG compressor](https://png-to-svg.github.io/png-compressor): Compress PNG images.
-- [JPG compressor](https://png-to-svg.github.io/jpg-compressor): Compress JPG images.
+- [PNG to SVG converter](https://png-to-svg.github.io/png-to-svg/): Trace PNG images into vector paths or embed the original pixels in an SVG wrapper.
+- [JPG to SVG converter](https://png-to-svg.github.io/jpg-to-svg/): Trace JPG images into vector paths or embed the original pixels in an SVG wrapper.
+- [JPG to PNG converter](https://png-to-svg.github.io/jpg-to-png/): Convert JPG images to PNG.
+- [WebP to PNG converter](https://png-to-svg.github.io/webp-to-png/): Convert WebP images to PNG.
+- [SVG compressor](https://png-to-svg.github.io/svg-compressor/): Optimize SVG files.
+- [PNG compressor](https://png-to-svg.github.io/png-compressor/): Compress PNG images.
+- [JPG compressor](https://png-to-svg.github.io/jpg-compressor/): Compress JPG images.
 
 ## Resources
 
-- [Blog](https://png-to-svg.github.io/blog): Guides about image formats, compatibility, and optimization.
-- [Gallery](https://png-to-svg.github.io/gallery): Example source images and conversion results.
-- [Privacy policy](https://png-to-svg.github.io/privacy-policy): How the site handles user data.
-- [Terms of use](https://png-to-svg.github.io/terms-of-use): Terms governing use of the site.
-- [Contact](https://png-to-svg.github.io/contact): Contact information.
+- [Blog](https://png-to-svg.github.io/blog/): Guides about image formats, compatibility, and optimization.
+- [Gallery](https://png-to-svg.github.io/gallery/): Example source images and conversion results.
+- [Privacy policy](https://png-to-svg.github.io/privacy-policy/): How the site handles user data.
+- [Terms of use](https://png-to-svg.github.io/terms-of-use/): Terms governing use of the site.
+- [Contact](https://png-to-svg.github.io/contact/): Contact information.
 - [Sitemap](https://png-to-svg.github.io/sitemap-index.xml): Machine-readable index of public pages.
 
 ## Languages
